@@ -39,6 +39,7 @@
                     <div t-if="props.basic and !state.qz_enabled" class="alert alert-warning">QZ Tray esta apagado en este equipo y no imprime por QZ. Se vuelve a encender en Configuracion y ajustes, en Modulos BlackLabs.</div>
 
                     <t t-if="props.basic or state.qz_enabled">
+                    <t t-if="!employeeView">
                     <div class="bl-opt">
                         <span class="bl-num bl-num-sm"><t t-esc="nums.name"/></span>
                         <div class="bl-opt-body">
@@ -93,6 +94,7 @@
                             </div>
                         </div>
                     </div>
+                    </t>
 
                     <t t-if="!isPerModule">
                         <div class="bl-opt">
@@ -163,7 +165,7 @@
                             </div>
                         </div>
 
-                        <div class="bl-opt">
+                        <div class="bl-opt" t-if="!employeeView">
                             <span class="bl-num bl-num-sm"><t t-esc="nums.force"/></span>
                             <div class="bl-opt-body">
                                 <p class="bl-opt-label">Force RAW</p>
@@ -187,7 +189,8 @@
                             <span class="bl-num bl-num-sm"><t t-esc="nums.printer"/></span>
                             <div class="bl-opt-body">
                                 <p class="bl-opt-label">Impresora para cada comprobante</p>
-                                <p class="bl-opt-help">Elegi la impresora de cada comprobante y, si hace falta, activa Force RAW.</p>
+                                <p t-if="employeeView" class="bl-opt-help">Elegi la impresora de cada comprobante.</p>
+                                <p t-else="" class="bl-opt-help">Elegi la impresora de cada comprobante y, si hace falta, activa Force RAW.</p>
                                 <div class="table-responsive">
                                     <table class="table table-sm align-middle mb-0">
                                         <thead>
@@ -195,7 +198,7 @@
                                                 <th>Modulo</th>
                                                 <th>Impresora + Detectar</th>
                                                 <th class="text-center">Copias</th>
-                                                <th class="text-center">Force RAW</th>
+                                                <th t-if="!employeeView" class="text-center">Force RAW</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -237,7 +240,7 @@
                                                     />
                                                     <span t-else="" class="text-muted">&#8212;</span>
                                                 </td>
-                                                <td class="text-center">
+                                                <td t-if="!employeeView" class="text-center">
                                                     <input
                                                         type="checkbox"
                                                         class="form-check-input"
@@ -266,7 +269,7 @@
                             <div class="d-flex gap-2 flex-wrap">
                                 <button
                                     type="button"
-                                    class="btn btn-secondary"
+                                    class="btn bl_qz_detect_btn"
                                     t-on-click="onPrintHeaderTest"
                                 >
                                     Imprimir cabecera de prueba
@@ -274,7 +277,7 @@
                                 <button
                                     t-if="state.canDownload"
                                     type="button"
-                                    class="btn btn-secondary"
+                                    class="btn bl_qz_detect_btn"
                                     t-on-click="onDownloadCertificate"
                                 >
                                     Descargar certificado (.pem)
@@ -282,7 +285,7 @@
                                 <button
                                     t-if="state.canGenerate"
                                     type="button"
-                                    class="btn btn-secondary"
+                                    class="btn bl_qz_detect_btn"
                                     t-on-click="onGenerateCertificate"
                                 >
                                     Generar / Renovar certificado

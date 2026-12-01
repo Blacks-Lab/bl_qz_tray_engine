@@ -4,6 +4,7 @@ import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { Dialog } from "@web/core/dialog/dialog";
 import { useService } from "@web/core/utils/hooks";
+import { user } from "@web/core/user";
 import { standardWidgetProps } from "@web/views/widgets/standard_widget_props";
 import { Component, onWillStart, onWillUnmount, useState } from "@odoo/owl";
 
@@ -213,9 +214,18 @@ export class BlQzDevicePanel extends Component {
         return this.state.printer_mode === "per_module";
     }
 
+    // Ficha de la caja vista por un empleado (sin el grupo de Ajustes): solo impresora, copias y
+    // pruebas. Nombre del equipo, modo de impresora y Force RAW quedan para el administrador.
+    get employeeView() {
+        return Boolean(this.props.basic) && !user.isSystem;
+    }
+
     // Numeracion de las opciones. En la configuracion base (basic) no esta el interruptor de
     // habilitar QZ: lo cambia solo el administrador desde Ajustes generales.
     get nums() {
+        if (this.employeeView) {
+            return { printer: 1, copies: 2, tests: this.isPerModule ? 2 : 3 };
+        }
         const shift = this.props.basic ? 0 : 1;
         const printer = 3 + shift;
         return {
